@@ -1,0 +1,29 @@
+{
+	"name": "OpenStudio-HPXML",
+	// Copy the host's corporate CAs into .devcontainer/certs/ (gitignored) before build.
+	"initializeCommand": "mkdir -p ${localWorkspaceFolder}/.devcontainer/certs && cp /usr/local/share/ca-certificates/*.crt ${localWorkspaceFolder}/.devcontainer/certs/ 2>/dev/null || true",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"context": ".",
+		"args": {
+			// Keep in sync with .github/workflows/config.yml
+			"OS_VERSION": "3.11.0",
+			"OS_SHA": "241b8abb4d"
+		}
+	},
+	"features": {
+		"ghcr.io/devcontainers/features/copilot-cli:1": {}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"shopify.ruby-lsp",
+				"karyfoundation.idf",
+				"mechatroner.rainbow-csv",
+				"GitHub.copilot"
+			]
+		}
+	},
+	"postCreateCommand": "openstudio --version",
+	"remoteUser": "vscode"
+}
